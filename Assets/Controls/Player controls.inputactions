@@ -199,16 +199,6 @@
                     "priority": 0
                 },
                 {
-                    "name": "jettison",
-                    "type": "Button",
-                    "id": "888a74c1-083f-4103-9a8c-e6d0d3528da1",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
                     "name": "toggle thrust",
                     "type": "Button",
                     "id": "9998342b-907f-4503-9ae0-ff547be0f33c",
@@ -263,17 +253,6 @@
                 },
                 {
                     "name": "",
-                    "id": "873e23ab-b6af-4b32-a5f9-812ae237db18",
-                    "path": "<Keyboard>/j",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "jettison",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "3b6022c1-45fc-482e-a072-9db0475f378a",
                     "path": "<Keyboard>/i",
                     "interactions": "",
@@ -313,6 +292,56 @@
                     "processors": "",
                     "groups": "",
                     "action": "lock gear",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "cargo",
+            "id": "9f797094-7ade-44fc-963a-4eba4607602d",
+            "actions": [
+                {
+                    "name": "transfer cargo",
+                    "type": "Button",
+                    "id": "12952bd7-19c4-42b1-8194-1c09ff355cf8",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "release cargo",
+                    "type": "Button",
+                    "id": "8ff81307-f776-4278-8f99-f85d4a484962",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "6283e837-b56c-405e-9201-23331c1a4271",
+                    "path": "<Keyboard>/t",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "transfer cargo",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e12d1d87-87c5-4a5d-a504-ecd762a40e46",
+                    "path": "<Keyboard>/r",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "release cargo",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

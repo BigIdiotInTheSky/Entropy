@@ -233,7 +233,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7617557868992932341, guid: 721e451f5cc70714e800733d06d596e7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.76
+      value: 10.33
       objectReference: {fileID: 0}
     - target: {fileID: -7325398662464671361, guid: 721e451f5cc70714e800733d06d596e7, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -555,7 +555,7 @@ SphereCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Radius: 9.999999
-  m_Center: {x: 19.025976, y: -18.882969, z: 0.000002861023}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!4 &97190286 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5272557395383547535, guid: 2cd9e7c2a7b23864399dbe8de568ae6f, type: 3}
@@ -923,7 +923,7 @@ Transform:
   m_GameObject: {fileID: 256624350}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: 12.720001, y: -0, z: 8.89}
+  m_LocalPosition: {x: 0, y: -0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -948,8 +948,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 25, y: 0.1, z: 15}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 25, y: 0.5, z: 15}
+  m_Center: {x: 0, y: 0.5, z: 0}
 --- !u!1 &322339443 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6443852219947562045, guid: 721e451f5cc70714e800733d06d596e7, type: 3}
@@ -975,7 +975,7 @@ SphereCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Radius: 9.999999
-  m_Center: {x: -0.000010967255, y: -18.882969, z: 0.000002861023}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &344471226
 GameObject:
   m_ObjectHideFlags: 0
@@ -17453,7 +17453,7 @@ SphereCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Radius: 9.999999
-  m_Center: {x: 19.025976, y: -18.882969, z: 17.06552}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &812654029
 GameObject:
   m_ObjectHideFlags: 0
@@ -34296,7 +34296,7 @@ SphereCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Radius: 9.999999
-  m_Center: {x: 19.025976, y: 0, z: 17.06552}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!4 &1102964811 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5077864393057939344, guid: 2cd9e7c2a7b23864399dbe8de568ae6f, type: 3}
@@ -39063,7 +39063,7 @@ BoxCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 31.903315, y: 23.799282, z: 0.78417146}
-  m_Center: {x: 12.930171, y: -0.0015401838, z: 8.3312}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1210669795 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -6463240326618425044, guid: 721e451f5cc70714e800733d06d596e7, type: 3}
@@ -39120,7 +39120,7 @@ SphereCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Radius: 9.999999
-  m_Center: {x: 19.025976, y: 0, z: 0.000002861023}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1247388945 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7072184850548591756, guid: 721e451f5cc70714e800733d06d596e7, type: 3}
@@ -53383,7 +53383,8 @@ MonoBehaviour:
   toggleVTOL: {fileID: 3048717162557125863, guid: 1ecf2ea1d3c39174883ffeab3d1a7e25, type: 3}
   toggleGear: {fileID: 320970676759021847, guid: 1ecf2ea1d3c39174883ffeab3d1a7e25, type: 3}
   toggleGearLock: {fileID: 5321791894596288267, guid: 1ecf2ea1d3c39174883ffeab3d1a7e25, type: 3}
-  jettisonCargo: {fileID: 3820901267609515873, guid: 1ecf2ea1d3c39174883ffeab3d1a7e25, type: 3}
+  releaseCargo: {fileID: 0}
+  transferCargo: {fileID: 0}
 --- !u!114 &1433090486
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -76957,7 +76958,7 @@ SphereCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Radius: 9.999999
-  m_Center: {x: -0.000010967255, y: 0, z: 17.06552}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &2109358608
 GameObject:
   m_ObjectHideFlags: 0

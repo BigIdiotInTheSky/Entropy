@@ -1,5 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection.Metadata.Ecma335;
+using Unity.Collections.Tests.CoreCLR.TestJobs;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -28,7 +31,14 @@ public abstract class CargoSystemBaseType : MonoBehaviour
     protected Transform containerMarker;
     protected Vector3 gridOffset;
 
+    protected int cargoCapacity;
+    protected int cargoCount;
+
     public Transform ContainerMarker { get { return containerMarker; } }
+    public CargoContainerLockSystem[,,] ContainerGrid { get { return containerGrid; } set { containerGrid = value; } }
+    public int CargoCapacity { get { return cargoCapacity; } }
+    public int CargoCount { get { return cargoCount; } set { cargoCount = value; } }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -39,7 +49,9 @@ public abstract class CargoSystemBaseType : MonoBehaviour
         gridOffset = Vector3.zero;
         containerMarker = transform.Find("ContainerMarker");
         if (!containerMarker) { throw new System.Exception("ContainerMarker not found"); }
-        if (startingContainers != 0) { InitContainers(); }   
+        if (startingContainers != 0) { InitContainers(); }
+        cargoCapacity = xGridSize*yGridSize*zGridSize;   
+        cargoCount = startingContainers;
     }
     void OnTriggerEnter(Collider collider)
     {
@@ -50,33 +62,8 @@ public abstract class CargoSystemBaseType : MonoBehaviour
            AddContainerToGrid(cargoContainerLockSystem);
         }
     }
-
-    public void JettisonCargo()
+    public void AddContainerToGrid(CargoContainerLockSystem cargoContainerLockSystem)
     {
-        for (int i = 0; i < containerGrid.GetLength(0); i++)
-        {
-            for (int j = 0; j < containerGrid.GetLength(1); j++)
-            {
-                for (int k = 0; k < containerGrid.GetLength(2); k++)
-                {
-                    CargoContainerLockSystem cargoContainerLockSystem = containerGrid[i,j,k];
-                    if (cargoContainerLockSystem)
-                    {
-                        CargoContainerLockSystemStateManager cargoContainerLockSystemStateManager = cargoContainerLockSystem.CargoContainerLockSystemStateManager;
-                        cargoContainerLockSystemStateManager.CurrentCargoContainerSystemState = cargoContainerLockSystemStateManager.CargoContainerSystemUnlockedState;
-                        cargoContainerLockSystem.CargoContainerLockSystemStateManager.JettisonCargo();
-                        containerGrid[i,j,k] = null;
-                        // BoxCollider containerCollider = containerColliders[i,j,k];
-                        
-                        // Destroy(containerCollider);
-                    }
-                }
-            }
-        }
-    }
-    private void AddContainerToGrid(CargoContainerLockSystem cargoContainerLockSystem)
-    {
-
         for (int i = 0; i < containerGrid.GetLength(0); i++)
         {
             // Debug.Log("i: "+i);
@@ -92,6 +79,7 @@ public abstract class CargoSystemBaseType : MonoBehaviour
 
                         int[] index = {i,j,k};
                         containerGrid[i,j,k] = cargoContainerLockSystem;
+                        Debug.Log(this);
                         cargoContainerLockSystem.CargoSystemBaseType = this;
                         CargoContainerLockSystemStateManager cargoContainerLockSystemStateManager = cargoContainerLockSystem.CargoContainerLockSystemStateManager;
                         cargoContainerLockSystemStateManager.CargoContainerSystemLockedState.ContainerIndex = index;
@@ -102,7 +90,7 @@ public abstract class CargoSystemBaseType : MonoBehaviour
                         // containerCollider.center = cargoContainerLockSystem.transform.localPosition;
                         // containerCollider.size = cargoContainerLockSystem.ContainerCollider.size;
                         // containerColliders[i,j,k] = containerCollider;
-                        
+                        cargoCount++;
                         return;
                     }
                 }
@@ -110,6 +98,40 @@ public abstract class CargoSystemBaseType : MonoBehaviour
         }
         Debug.Log("grid full!");
     }
+    
+    //removes the last container from the grid
+    public CargoContainerLockSystem RemoveContainerFromGrid()
+    {
+        for (int i = containerGrid.GetLength(0)-1; i >= 0; i--)
+        {
+            // Debug.Log("i: "+i);
+            for (int j = containerGrid.GetLength(1)-1; j >= 0; j--)
+            {
+                // Debug.Log("j: "+j);
+                for (int k = containerGrid.GetLength(2)-1; k >= 0; k--)
+                {
+                    // Debug.Log("k: "+k);
+                        CargoContainerLockSystem cargoContainerLockSystem = containerGrid[i,j,k];
+                        if (cargoContainerLockSystem)
+                        {
+                            CargoContainerLockSystemStateManager cargoContainerLockSystemStateManager = cargoContainerLockSystem.CargoContainerLockSystemStateManager;
+                            cargoContainerLockSystemStateManager.CurrentCargoContainerSystemState = cargoContainerLockSystemStateManager.CargoContainerSystemUnlockedState;
+                            cargoContainerLockSystem.CargoContainerLockSystemStateManager.ReleaseContainer();
+                            containerGrid[i,j,k] = null;
+
+                            // BoxCollider containerCollider = containerColliders[i,j,k];         
+                            // Destroy(containerCollider);
+                            cargoCount--;
+                            return cargoContainerLockSystem;
+                        }
+                }
+            }
+        }
+        return null;
+    }
+
+    
+
     private void InitContainers()
     {
         var cargoContainerObject = Resources.Load("cargocontainer");

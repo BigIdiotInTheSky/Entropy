@@ -11,7 +11,10 @@ public class PlayerShipControlType : ShipControlBaseType
     [SerializeField] private InputActionReference toggleVTOL;
     [SerializeField] private InputActionReference toggleGear;
     [SerializeField] private InputActionReference toggleGearLock;
-    [SerializeField] private InputActionReference jettisonCargo;
+    
+    //cargo actions should be abstracted to playervehiclecontroltype
+    [SerializeField] private InputActionReference releaseCargo;
+    [SerializeField] private InputActionReference transferCargo;
     private ShipControlSystem shipControlSystem;
     void OnEnable()
     {
@@ -21,7 +24,8 @@ public class PlayerShipControlType : ShipControlBaseType
         toggleVTOL.action.Enable();
         toggleGear.action.Enable();
         toggleGearLock.action.Enable();
-        jettisonCargo.action.Enable();
+        releaseCargo.action.Enable();
+        transferCargo.action.Enable();
     }
     void OnDisable()
     {
@@ -31,7 +35,8 @@ public class PlayerShipControlType : ShipControlBaseType
         toggleVTOL.action.Disable();
         toggleGear.action.Disable();
         toggleGearLock.action.Disable();
-        jettisonCargo.action.Disable();
+        releaseCargo.action.Disable();
+        transferCargo.action.Disable();
     }
     void Start()
     {
@@ -39,7 +44,8 @@ public class PlayerShipControlType : ShipControlBaseType
         toggleVTOL.action.performed += ToggleVTOLPerformed;
         toggleGear.action.performed += ToggleGearPerformed;
         toggleGearLock.action.performed += ToggleGearLockPerformed;
-        jettisonCargo.action.performed += JettisonPerformed;
+        releaseCargo.action.performed += ReleaseCargoPerformed;
+        transferCargo.action.performed += TransferCargoPerformed;
 
         shipControlSystem = GetComponent<ShipControlSystem>();
     }
@@ -65,8 +71,20 @@ public class PlayerShipControlType : ShipControlBaseType
     {
         shipControlSystem.ShipManager.ShipLandingSystem.ShipLandingSystemStateManager.ToggleGearLock();
     }
-    void JettisonPerformed(InputAction.CallbackContext context)
+    void ReleaseCargoPerformed(InputAction.CallbackContext context)
     {
-        shipControlSystem.ShipManager.VehicleCargoSystem.JettisonCargo();
+        if (shipControlSystem.ShipManager.VehicleCargoTransferSystem)
+        {
+            shipControlSystem.ShipManager.VehicleCargoTransferSystem.ReleaseCargo();
+        }
+        else { Debug.Log("transfer system required to release cargo"); }
+    }
+    void TransferCargoPerformed(InputAction.CallbackContext context)
+    {
+        if (shipControlSystem.ShipManager.VehicleCargoTransferSystem)
+        {
+            shipControlSystem.ShipManager.VehicleCargoTransferSystem.TransferCargo();
+        }
+        else { Debug.Log("transfer system required to transfer cargo"); }
     }
 }

@@ -23,7 +23,7 @@ public class CargoContainerLockSystemStateManager
     {
         currentCargoContainerSystemState.UpdateState();
     }
-    public void JettisonCargo()
+    public void ReleaseContainer()
     {
         if (currentCargoContainerSystemState == cargoContainerSystemLockedState)
         {

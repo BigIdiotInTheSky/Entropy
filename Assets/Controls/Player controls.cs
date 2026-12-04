@@ -285,16 +285,6 @@ public partial class @Playercontrols: IInputActionCollection2, IDisposable
                     ""priority"": 0
                 },
                 {
-                    ""name"": ""jettison"",
-                    ""type"": ""Button"",
-                    ""id"": ""888a74c1-083f-4103-9a8c-e6d0d3528da1"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false,
-                    ""priority"": 0
-                },
-                {
                     ""name"": ""toggle thrust"",
                     ""type"": ""Button"",
                     ""id"": ""9998342b-907f-4503-9ae0-ff547be0f33c"",
@@ -349,17 +339,6 @@ public partial class @Playercontrols: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""873e23ab-b6af-4b32-a5f9-812ae237db18"",
-                    ""path"": ""<Keyboard>/j"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""jettison"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
                     ""id"": ""3b6022c1-45fc-482e-a072-9db0475f378a"",
                     ""path"": ""<Keyboard>/i"",
                     ""interactions"": """",
@@ -403,6 +382,56 @@ public partial class @Playercontrols: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 }
             ]
+        },
+        {
+            ""name"": ""cargo"",
+            ""id"": ""9f797094-7ade-44fc-963a-4eba4607602d"",
+            ""actions"": [
+                {
+                    ""name"": ""transfer cargo"",
+                    ""type"": ""Button"",
+                    ""id"": ""12952bd7-19c4-42b1-8194-1c09ff355cf8"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""release cargo"",
+                    ""type"": ""Button"",
+                    ""id"": ""8ff81307-f776-4278-8f99-f85d4a484962"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""6283e837-b56c-405e-9201-23331c1a4271"",
+                    ""path"": ""<Keyboard>/t"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""transfer cargo"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e12d1d87-87c5-4a5d-a504-ecd762a40e46"",
+                    ""path"": ""<Keyboard>/r"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""release cargo"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
         }
     ],
     ""controlSchemes"": []
@@ -414,17 +443,21 @@ public partial class @Playercontrols: IInputActionCollection2, IDisposable
         // utility
         m_utility = asset.FindActionMap("utility", throwIfNotFound: true);
         m_utility_gear = m_utility.FindAction("gear", throwIfNotFound: true);
-        m_utility_jettison = m_utility.FindAction("jettison", throwIfNotFound: true);
         m_utility_togglethrust = m_utility.FindAction("toggle thrust", throwIfNotFound: true);
         m_utility_toggleVTOL = m_utility.FindAction("toggle VTOL", throwIfNotFound: true);
         m_utility_toggleGear = m_utility.FindAction("toggle Gear", throwIfNotFound: true);
         m_utility_lockgear = m_utility.FindAction("lock gear", throwIfNotFound: true);
+        // cargo
+        m_cargo = asset.FindActionMap("cargo", throwIfNotFound: true);
+        m_cargo_transfercargo = m_cargo.FindAction("transfer cargo", throwIfNotFound: true);
+        m_cargo_releasecargo = m_cargo.FindAction("release cargo", throwIfNotFound: true);
     }
 
     ~@Playercontrols()
     {
         UnityEngine.Debug.Assert(!m_flight.enabled, "This will cause a leak and performance issues, Playercontrols.flight.Disable() has not been called.");
         UnityEngine.Debug.Assert(!m_utility.enabled, "This will cause a leak and performance issues, Playercontrols.utility.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_cargo.enabled, "This will cause a leak and performance issues, Playercontrols.cargo.Disable() has not been called.");
     }
 
     /// <summary>
@@ -608,7 +641,6 @@ public partial class @Playercontrols: IInputActionCollection2, IDisposable
     private readonly InputActionMap m_utility;
     private List<IUtilityActions> m_UtilityActionsCallbackInterfaces = new List<IUtilityActions>();
     private readonly InputAction m_utility_gear;
-    private readonly InputAction m_utility_jettison;
     private readonly InputAction m_utility_togglethrust;
     private readonly InputAction m_utility_toggleVTOL;
     private readonly InputAction m_utility_toggleGear;
@@ -628,10 +660,6 @@ public partial class @Playercontrols: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "utility/gear".
         /// </summary>
         public InputAction @gear => m_Wrapper.m_utility_gear;
-        /// <summary>
-        /// Provides access to the underlying input action "utility/jettison".
-        /// </summary>
-        public InputAction @jettison => m_Wrapper.m_utility_jettison;
         /// <summary>
         /// Provides access to the underlying input action "utility/togglethrust".
         /// </summary>
@@ -677,9 +705,6 @@ public partial class @Playercontrols: IInputActionCollection2, IDisposable
             @gear.started += instance.OnGear;
             @gear.performed += instance.OnGear;
             @gear.canceled += instance.OnGear;
-            @jettison.started += instance.OnJettison;
-            @jettison.performed += instance.OnJettison;
-            @jettison.canceled += instance.OnJettison;
             @togglethrust.started += instance.OnTogglethrust;
             @togglethrust.performed += instance.OnTogglethrust;
             @togglethrust.canceled += instance.OnTogglethrust;
@@ -706,9 +731,6 @@ public partial class @Playercontrols: IInputActionCollection2, IDisposable
             @gear.started -= instance.OnGear;
             @gear.performed -= instance.OnGear;
             @gear.canceled -= instance.OnGear;
-            @jettison.started -= instance.OnJettison;
-            @jettison.performed -= instance.OnJettison;
-            @jettison.canceled -= instance.OnJettison;
             @togglethrust.started -= instance.OnTogglethrust;
             @togglethrust.performed -= instance.OnTogglethrust;
             @togglethrust.canceled -= instance.OnTogglethrust;
@@ -754,6 +776,113 @@ public partial class @Playercontrols: IInputActionCollection2, IDisposable
     /// Provides a new <see cref="UtilityActions" /> instance referencing this action map.
     /// </summary>
     public UtilityActions @utility => new UtilityActions(this);
+
+    // cargo
+    private readonly InputActionMap m_cargo;
+    private List<ICargoActions> m_CargoActionsCallbackInterfaces = new List<ICargoActions>();
+    private readonly InputAction m_cargo_transfercargo;
+    private readonly InputAction m_cargo_releasecargo;
+    /// <summary>
+    /// Provides access to input actions defined in input action map "cargo".
+    /// </summary>
+    public struct CargoActions
+    {
+        private @Playercontrols m_Wrapper;
+
+        /// <summary>
+        /// Construct a new instance of the input action map wrapper class.
+        /// </summary>
+        public CargoActions(@Playercontrols wrapper) { m_Wrapper = wrapper; }
+        /// <summary>
+        /// Provides access to the underlying input action "cargo/transfercargo".
+        /// </summary>
+        public InputAction @transfercargo => m_Wrapper.m_cargo_transfercargo;
+        /// <summary>
+        /// Provides access to the underlying input action "cargo/releasecargo".
+        /// </summary>
+        public InputAction @releasecargo => m_Wrapper.m_cargo_releasecargo;
+        /// <summary>
+        /// Provides access to the underlying input action map instance.
+        /// </summary>
+        public InputActionMap Get() { return m_Wrapper.m_cargo; }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
+        public void Enable() { Get().Enable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
+        public void Disable() { Get().Disable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
+        public bool enabled => Get().enabled;
+        /// <summary>
+        /// Implicitly converts an <see ref="CargoActions" /> to an <see ref="InputActionMap" /> instance.
+        /// </summary>
+        public static implicit operator InputActionMap(CargoActions set) { return set.Get(); }
+        /// <summary>
+        /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <param name="instance">Callback instance.</param>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
+        /// </remarks>
+        /// <seealso cref="CargoActions" />
+        public void AddCallbacks(ICargoActions instance)
+        {
+            if (instance == null || m_Wrapper.m_CargoActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_CargoActionsCallbackInterfaces.Add(instance);
+            @transfercargo.started += instance.OnTransfercargo;
+            @transfercargo.performed += instance.OnTransfercargo;
+            @transfercargo.canceled += instance.OnTransfercargo;
+            @releasecargo.started += instance.OnReleasecargo;
+            @releasecargo.performed += instance.OnReleasecargo;
+            @releasecargo.canceled += instance.OnReleasecargo;
+        }
+
+        /// <summary>
+        /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <remarks>
+        /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
+        /// </remarks>
+        /// <seealso cref="CargoActions" />
+        private void UnregisterCallbacks(ICargoActions instance)
+        {
+            @transfercargo.started -= instance.OnTransfercargo;
+            @transfercargo.performed -= instance.OnTransfercargo;
+            @transfercargo.canceled -= instance.OnTransfercargo;
+            @releasecargo.started -= instance.OnReleasecargo;
+            @releasecargo.performed -= instance.OnReleasecargo;
+            @releasecargo.canceled -= instance.OnReleasecargo;
+        }
+
+        /// <summary>
+        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="CargoActions.UnregisterCallbacks(ICargoActions)" />.
+        /// </summary>
+        /// <seealso cref="CargoActions.UnregisterCallbacks(ICargoActions)" />
+        public void RemoveCallbacks(ICargoActions instance)
+        {
+            if (m_Wrapper.m_CargoActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        /// <summary>
+        /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
+        /// </summary>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
+        /// </remarks>
+        /// <seealso cref="CargoActions.AddCallbacks(ICargoActions)" />
+        /// <seealso cref="CargoActions.RemoveCallbacks(ICargoActions)" />
+        /// <seealso cref="CargoActions.UnregisterCallbacks(ICargoActions)" />
+        public void SetCallbacks(ICargoActions instance)
+        {
+            foreach (var item in m_Wrapper.m_CargoActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_CargoActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    /// <summary>
+    /// Provides a new <see cref="CargoActions" /> instance referencing this action map.
+    /// </summary>
+    public CargoActions @cargo => new CargoActions(this);
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "flight" which allows adding and removing callbacks.
     /// </summary>
@@ -791,13 +920,6 @@ public partial class @Playercontrols: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnGear(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "jettison" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnJettison(InputAction.CallbackContext context);
-        /// <summary>
         /// Method invoked when associated input action "toggle thrust" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
@@ -825,5 +947,27 @@ public partial class @Playercontrols: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnLockgear(InputAction.CallbackContext context);
+    }
+    /// <summary>
+    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "cargo" which allows adding and removing callbacks.
+    /// </summary>
+    /// <seealso cref="CargoActions.AddCallbacks(ICargoActions)" />
+    /// <seealso cref="CargoActions.RemoveCallbacks(ICargoActions)" />
+    public interface ICargoActions
+    {
+        /// <summary>
+        /// Method invoked when associated input action "transfer cargo" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnTransfercargo(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "release cargo" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnReleasecargo(InputAction.CallbackContext context);
     }
 }
