@@ -12,7 +12,10 @@ public class ShipLandingSystemLockedSubstate : ShipLandingSystemBaseSubstate
     }
     private void Lock()
     {
-        shipLandingSystemDownState.ShipLandingSystem.ShipManager.ShipMovementSystem.SMSStateManager.MoveOff();
-        shipLandingSystemDownState.ShipLandingSystem.transform.SetParent(shipLandingSystemDownState.ShipLandingSystem.PadCollider.transform);
+        shipLandingSystemDownState.ShipLandingSystem.transform.position = shipLandingSystemDownState.ShipLandingSystem.PadMarker.position;
+        shipLandingSystemDownState.ShipLandingSystem.transform.rotation = shipLandingSystemDownState.ShipLandingSystem.PadMarker.rotation;
+        shipLandingSystemDownState.ShipLandingSystem.Rigidbody.detectCollisions = false;
+        shipLandingSystemDownState.ShipLandingSystem.Rigidbody.constraints = RigidbodyConstraints.FreezeAll;
+        shipLandingSystemDownState.ShipLandingSystem.transform.SetParent(shipLandingSystemDownState.ShipLandingSystem.PadMarker);
     }
 }

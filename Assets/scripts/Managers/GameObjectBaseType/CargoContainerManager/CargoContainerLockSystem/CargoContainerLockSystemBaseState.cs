@@ -10,7 +10,7 @@ public abstract class CargoContainerBaseState
     public CargoContainerBaseState(CargoContainerLockSystemStateManager cargoContainerLockSystemStateManager)
     {
         this.cargoContainerLockSystemStateManager = cargoContainerLockSystemStateManager;
-        rigidbody = cargoContainerLockSystemStateManager.CargoContainerLockSystem.GetComponent<Rigidbody>();
+        rigidbody = cargoContainerLockSystemStateManager.CargoContainerLockSystem.Rigidbody;
     }
     public abstract void EnterState();
 

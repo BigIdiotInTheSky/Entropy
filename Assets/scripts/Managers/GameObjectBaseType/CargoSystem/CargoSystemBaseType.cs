@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.IO;
 using System.Reflection.Metadata.Ecma335;
 using Unity.Collections.Tests.CoreCLR.TestJobs;
@@ -23,6 +24,13 @@ public abstract class CargoSystemBaseType : MonoBehaviour
 
     [Header("Load on Start")]
     [SerializeField] private int startingContainers;
+    [SerializeField] private ContainerColor containerColor;
+    private enum ContainerColor
+    {
+        red,
+        blue,
+        green
+    }
 
     protected GameObjectBaseType gameObjectBaseType;
     protected CargoContainerLockSystem[,,] containerGrid;
@@ -57,7 +65,7 @@ public abstract class CargoSystemBaseType : MonoBehaviour
     {
         CargoContainerLockSystem cargoContainerLockSystem = collider.GetComponent<CargoContainerLockSystem>();
         Debug.Log(cargoContainerLockSystem);
-        if(cargoContainerLockSystem)
+        if(cargoContainerLockSystem && (Math.Abs(Math.Round(rigidbody.linearVelocity.magnitude) - Math.Round(cargoContainerLockSystem.Rigidbody.linearVelocity.magnitude)) < 5))
         {
            AddContainerToGrid(cargoContainerLockSystem);
         }
@@ -134,7 +142,20 @@ public abstract class CargoSystemBaseType : MonoBehaviour
 
     private void InitContainers()
     {
-        var cargoContainerObject = Resources.Load("cargocontainer");
+        string containerType;
+        if (containerColor == ContainerColor.red)
+        {
+            containerType = "cargocontainer(red)";
+        }
+        else if (containerColor == ContainerColor.blue)
+        {
+            containerType = "cargocontainer(blue)";          
+        }
+        else
+        {
+            containerType = "cargocontainer(green)";
+        }
+        var cargoContainerObject = Resources.Load(containerType);
         if (!cargoContainerObject)
         {
             throw new FileNotFoundException("container prefab not found!");

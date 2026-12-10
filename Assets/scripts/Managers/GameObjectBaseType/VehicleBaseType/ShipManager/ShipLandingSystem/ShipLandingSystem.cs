@@ -3,9 +3,11 @@ using UnityEditor;
 using UnityEngine.Animations;
 using System.Collections.Generic;
 using System;
+using System.Reflection;
 public class ShipLandingSystem : MonoBehaviour
 {
     [SerializeField] private List<BoxCollider> gearColliders;
+    [SerializeField] private Transform padMarker;
 
     private Animator animator;
     private ShipLandingSystemStateManager shipLandingSystemStateManager;
@@ -21,12 +23,14 @@ public class ShipLandingSystem : MonoBehaviour
     public Collider PadCollider { get { return padCollider; } }
     public List<BoxCollider> GearColliders { get { return gearColliders; } }
     public Rigidbody Rigidbody { get { return rigidbody; } }
+    public Transform PadMarker { get { return padMarker; } set { padMarker = value; } }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         shipManager = GetComponent<ShipManager>();
         animator = GetComponent<Animator>();
         rigidbody = GetComponent<Rigidbody>();
+        padContact = true;
         shipLandingSystemStateManager = new ShipLandingSystemStateManager(this);
         SetPose();
     }
@@ -55,8 +59,10 @@ public class ShipLandingSystem : MonoBehaviour
     }
     void OnTriggerEnter(Collider collider)
     {
-        if (collider.gameObject.tag == "pad marker")
+        if (collider.gameObject.tag == "pad collider")
         {
+            padMarker = collider.gameObject.transform.Find("PadMarker").transform;
+            Debug.Log(padMarker);
             padContact = true;
             padCollider = collider;
             Debug.Log("(L) to lock");

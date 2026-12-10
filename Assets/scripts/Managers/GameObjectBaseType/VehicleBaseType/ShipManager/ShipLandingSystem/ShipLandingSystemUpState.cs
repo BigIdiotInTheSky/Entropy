@@ -12,6 +12,6 @@ public class ShipLandingSystemUpState : ShipLandingSystemBaseState
     }
     public override void InitState()
     {
-        throw new System.NotImplementedException();
+        ToggleGearCollision(true);
     }
 }

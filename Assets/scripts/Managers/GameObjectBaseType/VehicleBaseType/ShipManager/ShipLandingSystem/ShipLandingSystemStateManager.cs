@@ -15,7 +15,7 @@ public class ShipLandingSystemStateManager
         shipLandingSystemDownState = new ShipLandingSystemDownState(shipLandingSystem);
         shipLandingSystemUpState = new ShipLandingSystemUpState(shipLandingSystem);
         currentShipLandingState = shipLandingSystemDownState;
-        shipLandingSystemDownState.InitState();
+        currentShipLandingState.InitState();
         this.shipLandingSystem = shipLandingSystem;
     }
 

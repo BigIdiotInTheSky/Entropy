@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class VehicleCargoTransferSystem : MonoBehaviour
@@ -5,16 +6,16 @@ public class VehicleCargoTransferSystem : MonoBehaviour
     private bool inTransferZone;
     private VehicleCargoSystem vehicleCargoSystem;
     private CargoSystemBaseType targetCargoSystem;
+    private Rigidbody rigidbody;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         VehicleBaseType vehicleBaseType = GetComponent<VehicleBaseType>();
-        if (!vehicleBaseType) { throw new System.Exception("transfer system only supports vehicles :("); }
+        rigidbody = GetComponent<Rigidbody>();
+        if (!vehicleBaseType) { throw new Exception("transfer system only supports vehicles :("); }
         vehicleCargoSystem = vehicleBaseType.VehicleCargoSystem;
-        if (!vehicleCargoSystem) { throw new System.Exception("vehicle cargo system not found :("); }
-
-        
+        if (!vehicleCargoSystem) { throw new Exception("vehicle cargo system not found :("); }
     }
     public void TransferCargo()
     {
@@ -56,7 +57,7 @@ public class VehicleCargoTransferSystem : MonoBehaviour
     void OnTriggerStay(Collider collider)
     {
         targetCargoSystem = collider.GetComponent<CargoSystemBaseType>();
-        if(targetCargoSystem)
+        if(targetCargoSystem && Math.Round(rigidbody.linearVelocity.magnitude) < 5)
         {
             inTransferZone = true;
         }

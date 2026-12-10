@@ -33,12 +33,7 @@ public class SMSStateManager
     }
     public void ToggleOnOff()
     {
-        if (shipMovementSystem.ShipManager.ShipLandingSystem.ShipLandingSystemStateManager.ShipLandingSystemDownState.CurrentShipLandingSystemSubstate == 
-            shipMovementSystem.ShipManager.ShipLandingSystem.ShipLandingSystemStateManager.ShipLandingSystemDownState.ShipLandingSystemUnlockedSubstate)
-        {
-            if (currentState == onState) { MoveOff(); }
-            else { MoveOn(); }
-        }
-        else { Debug.Log("Unlock to toogle thrusters!"); }
+        if (currentState == onState) { MoveOff(); }
+        else { MoveOn(); }
     }
 }

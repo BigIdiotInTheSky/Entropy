@@ -11,6 +11,7 @@ TagManager:
   - thruster
   - pad marker
   - containermarker
+  - pad collider
   layers:
   - Default
   - TransparentFX

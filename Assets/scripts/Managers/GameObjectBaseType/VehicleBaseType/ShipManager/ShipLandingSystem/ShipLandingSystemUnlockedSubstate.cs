@@ -9,7 +9,9 @@ public class ShipLandingSystemUnlockedSubstate : ShipLandingSystemBaseSubstate
         Unlock();
     }
     private void Unlock()
-    {
+    {        
+        shipLandingSystemDownState.ShipLandingSystem.Rigidbody.detectCollisions = true;
+        shipLandingSystemDownState.ShipLandingSystem.Rigidbody.constraints = RigidbodyConstraints.None;
         shipLandingSystemDownState.ShipLandingSystem.transform.SetParent(null);
     }
 }

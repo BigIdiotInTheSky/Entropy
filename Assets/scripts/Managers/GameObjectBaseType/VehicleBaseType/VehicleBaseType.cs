@@ -1,17 +1,19 @@
 using System;
+using System.Diagnostics;
 using UnityEngine;
 
 public abstract class VehicleBaseType : GameObjectBaseType
 {
-    private VehicleCargoSystem vehicleCargoSystem;
-    private VehicleCargoTransferSystem vehicleCargoTransferSystem;
+    protected VehicleCargoSystem vehicleCargoSystem;
+    protected VehicleCargoTransferSystem vehicleCargoTransferSystem;
 
     public VehicleCargoSystem VehicleCargoSystem { get { return vehicleCargoSystem; } }
     public VehicleCargoTransferSystem VehicleCargoTransferSystem { get { return vehicleCargoTransferSystem; } }
 
-    void Start()
+    protected void BaseAwake()
     {
-        vehicleCargoSystem = GetComponent<VehicleCargoSystem>();
+        vehicleCargoSystem = gameObject.GetComponent<VehicleCargoSystem>();
+        UnityEngine.Debug.Log(vehicleCargoSystem);
         vehicleCargoTransferSystem = GetComponent<VehicleCargoTransferSystem>();
     }
 }
