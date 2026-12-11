@@ -1,6 +1,6 @@
 # Entropy
 ## Overview 
-Entropy is a hard science fiction space exploration RPG. Featuring a wide range of vehicles, locations, and activities across the stranded Terminus system. You play as Elise, a cargo pilot stuck on a decaying station years after the connection between Terminus and the Solar system was severed. When new home is raised, you must undertake a journey to the system's furthest edges and deepest depths. Find those responsible, and follow the traces of someone you lost long ago.
+Entropy is a hard science fiction space exploration RPG. Featuring a wide range of vehicles, locations, and activities across the stranded Terminus system. You play as Elise, a cargo pilot stuck on a decaying station years after the connection between Terminus and the Solar system was severed. When your new home is raised, you must undertake a journey to the system's furthest edges and deepest depths. Find those responsible, and follow the traces of someone you lost long ago.
 ## Gameplay
 + ### Arm, outfit, and upgrade your vessel for a variety of roles.
 + ### Acquire more ships to expand and specialize your fleet in addition to crew members to operate them.
