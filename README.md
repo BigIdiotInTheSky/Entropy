@@ -18,15 +18,15 @@ Entropy is a hard science fiction space exploration RPG. Featuring a wide range 
 
 + Rouges, scavengers, pirates, and smaller factions erode at the thinning grasp of the superpowers. They maintain control of contested or undefended territories and claim them as their own, some seek to ally with larger powers for security, some maintain neutrality, and others outright aggression.
 
-+ Ships that stray too far into the outer system frequently go missing. Only sometimes to be found empty years later. It is rumoured something old lurks far beyond the five worlds, that unseen forces are at play, but those are just rumors.
++ Ships that stray too far into the outer system frequently go missing. Only sometimes to be found empty years later. It is rumored something old lurks far beyond the five worlds, that unseen forces are at play, but those are just rumors.
 
 ## Development
 
-+ Entropy is a large scale project which only started concepting at the beginning of 2026. A more indepth, publicly available roadmap will be released later this fall, alongside a small initial gameplay reveal.
++ Entropy is a large scale project which only entered the concept phase at the beginning of 2026. A more in depth, publicly available roadmap will be released later this fall, alongside a small initial gameplay reveal.
 
 + A publicly available demo featuring a small part of the first quest is currently planned for early 2027.
 
-**Entropy is in early development and all content mentioned here or tenative dates is subject to change**
+**Entropy is in early development and all content mentioned here or tentative dates is subject to change**
 
 Created by Parker Bowman
 
