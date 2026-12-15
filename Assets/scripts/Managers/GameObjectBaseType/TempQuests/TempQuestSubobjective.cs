@@ -15,9 +15,7 @@ public class TempQuestSubobjective : ScriptableObject
     public TempQuest TempQuest { get { return tempQuest; } set { tempQuest = value; } }
     void OnEnable()
     {
-        Debug.Log(cargoContainerQuestObjectInterfaces.Count);
-        cargoContainerQuestObjectInterfaces.Clear();
-        Debug.Log(cargoContainerQuestObjectInterfaces.Count);
+        cargoContainerQuestObjectInterfaces = new List<CargoContainerQuestObjectInterface>();
     }
     public void BeginSubObjective()
     {
