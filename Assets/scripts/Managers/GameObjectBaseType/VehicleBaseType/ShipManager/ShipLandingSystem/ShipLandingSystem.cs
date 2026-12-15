@@ -15,6 +15,8 @@ public class ShipLandingSystem : MonoBehaviour
     private ShipManager shipManager;
     private Collider padCollider;
     private Rigidbody rigidbody;
+    // the attached game object manager
+    private GameObjectBaseType gameObjectBaseType;
 
     public Animator Animator { get { return animator; } }
     public bool PadContact { get { return padContact; } }
@@ -24,6 +26,7 @@ public class ShipLandingSystem : MonoBehaviour
     public List<BoxCollider> GearColliders { get { return gearColliders; } }
     public Rigidbody Rigidbody { get { return rigidbody; } }
     public Transform PadMarker { get { return padMarker; } set { padMarker = value; } }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -32,6 +35,8 @@ public class ShipLandingSystem : MonoBehaviour
         rigidbody = GetComponent<Rigidbody>();
         padContact = true;
         shipLandingSystemStateManager = new ShipLandingSystemStateManager(this);
+        gameObjectBaseType = padMarker.gameObject.transform.parent.GetComponentInParent<GameObjectBaseType>();
+        if (!gameObjectBaseType) { throw new Exception("manager not found!"); }
         SetPose();
     }
     private void SetPose()
@@ -61,6 +66,8 @@ public class ShipLandingSystem : MonoBehaviour
     {
         if (collider.gameObject.tag == "pad collider")
         {
+            gameObjectBaseType = collider.gameObject.GetComponentInParent<GameObjectBaseType>();
+            if (!gameObjectBaseType) { throw new Exception("manager not found!"); }
             padMarker = collider.gameObject.transform.Find("PadMarker").transform;
             Debug.Log(padMarker);
             padContact = true;

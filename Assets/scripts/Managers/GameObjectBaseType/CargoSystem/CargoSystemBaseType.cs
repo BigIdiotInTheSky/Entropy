@@ -46,6 +46,7 @@ public abstract class CargoSystemBaseType : MonoBehaviour
     public CargoContainerLockSystem[,,] ContainerGrid { get { return containerGrid; } set { containerGrid = value; } }
     public int CargoCapacity { get { return cargoCapacity; } }
     public int CargoCount { get { return cargoCount; } set { cargoCount = value; } }
+    public GameObjectBaseType GameObjectBaseType { get { return gameObjectBaseType; } }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -64,7 +65,7 @@ public abstract class CargoSystemBaseType : MonoBehaviour
     void OnTriggerEnter(Collider collider)
     {
         CargoContainerLockSystem cargoContainerLockSystem = collider.GetComponent<CargoContainerLockSystem>();
-        Debug.Log(cargoContainerLockSystem);
+        // Debug.Log(cargoContainerLockSystem);
         if(cargoContainerLockSystem && (Math.Abs(Math.Round(rigidbody.linearVelocity.magnitude) - Math.Round(cargoContainerLockSystem.Rigidbody.linearVelocity.magnitude)) < 5))
         {
            AddContainerToGrid(cargoContainerLockSystem);
@@ -87,7 +88,7 @@ public abstract class CargoSystemBaseType : MonoBehaviour
 
                         int[] index = {i,j,k};
                         containerGrid[i,j,k] = cargoContainerLockSystem;
-                        Debug.Log(this);
+                        // Debug.Log(this);
                         cargoContainerLockSystem.CargoSystemBaseType = this;
                         CargoContainerLockSystemStateManager cargoContainerLockSystemStateManager = cargoContainerLockSystem.CargoContainerLockSystemStateManager;
                         cargoContainerLockSystemStateManager.CargoContainerSystemLockedState.ContainerIndex = index;

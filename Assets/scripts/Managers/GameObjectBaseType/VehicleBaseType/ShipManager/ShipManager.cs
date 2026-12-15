@@ -16,7 +16,7 @@ public class ShipManager : VehicleBaseType
     public ShipLandingSystem ShipLandingSystem { get { return shipLandingSystem; } }
     void Awake()
     {
-        BaseAwake();
+        VehicleBaseAwake();
         shipMovementSystem = GetComponent<ShipMovementSystem>();
         shipControlSystem = GetComponent<ShipControlSystem>();
         shipVTOLSystem = GetComponent<ShipVTOLSystem>();

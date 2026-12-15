@@ -3,18 +3,25 @@ using UnityEngine;
 
 public class TempQuestSystem : MonoBehaviour
 {
-    [SerializeField] private List<TempQuest> quests;
-    
-    public List<TempQuest> Quests { get { return quests; } set { quests = value; } }
+    [SerializeField] private TempQuest activeQuest;
+    private TempQuestUI tempQuestUI;
+    public TempQuest ActiveQuest { get { return activeQuest; } set { activeQuest = value; } }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        tempQuestUI = GetComponentInChildren<TempQuestUI>();
+        if (activeQuest)
+        {
+            ActivateQuest(activeQuest);
+            activeQuest.TempQuestSystem = this;
+        }
     }
-
-    // Update is called once per frame
-    void Update()
+    public void ActivateQuest(TempQuest quest)
     {
-        
+        quest.StartQuest();
+    }
+    public void DeactivateQuest()
+    {
+        activeQuest = null;
     }
 }

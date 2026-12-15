@@ -10,10 +10,10 @@ public abstract class VehicleBaseType : GameObjectBaseType
     public VehicleCargoSystem VehicleCargoSystem { get { return vehicleCargoSystem; } }
     public VehicleCargoTransferSystem VehicleCargoTransferSystem { get { return vehicleCargoTransferSystem; } }
 
-    protected void BaseAwake()
+    protected void VehicleBaseAwake()
     {
-        vehicleCargoSystem = gameObject.GetComponent<VehicleCargoSystem>();
-        UnityEngine.Debug.Log(vehicleCargoSystem);
+        GameObjectBaseAwake();
+        vehicleCargoSystem = GetComponent<VehicleCargoSystem>();
         vehicleCargoTransferSystem = GetComponent<VehicleCargoTransferSystem>();
     }
 }

@@ -2,6 +2,12 @@ using UnityEngine;
 
 public abstract class GameObjectBaseType : MonoBehaviour
 {
-    protected PersonellManager personellManager;
-    public PersonellManager PersonellManager { get { return personellManager; } }
+    protected TempQuestObjectDestination tempQuestObjectDestination;
+    public TempQuestObjectDestination TempQuestObjectDestination { get { return tempQuestObjectDestination; } }
+    
+    protected void GameObjectBaseAwake()
+    {
+        tempQuestObjectDestination = GetComponent<TempQuestObjectDestination>();
+    }
+
 }

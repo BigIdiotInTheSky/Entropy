@@ -14,9 +14,11 @@ public class CargoContainerSystemLockedState : CargoContainerBaseState
     public Vector3 ContainerOffset { get { return containerOffset; } set {containerOffset = value; } }
     public override void EnterState()
     {
+        if (cargoContainerLockSystemStateManager.CargoContainerLockSystem.CargoContainerManager.CargoContainerQuestObjectInterface) 
+        { cargoContainerLockSystemStateManager.CargoContainerLockSystem.CargoContainerManager.CargoContainerQuestObjectInterface.LockTriggered(); }
         rigidbody.detectCollisions = false;
         rigidbody.constraints = RigidbodyConstraints.FreezeAll;
-        Debug.Log(cargoContainerLockSystemStateManager.CargoContainerLockSystem.CargoSystemBaseType);
+        // Debug.Log(cargoContainerLockSystemStateManager.CargoContainerLockSystem.CargoSystemBaseType);
         cargoContainerLockSystemStateManager.CargoContainerLockSystem.transform.SetParent(cargoContainerLockSystemStateManager.CargoContainerLockSystem.CargoSystemBaseType.ContainerMarker);
         UpdateState();
     }

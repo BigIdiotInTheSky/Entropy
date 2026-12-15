@@ -7,7 +7,9 @@ public class CargoContainerLockSystemStateManager
     private CargoContainerLockSystemUnlockedState cargoContainerLockSystemUnlockedState;
     private CargoContainerLockSystem cargoContainerLockSystem;
 
-    public CargoContainerBaseState CurrentCargoContainerSystemState { get { return currentCargoContainerSystemState; } set { currentCargoContainerSystemState = value; currentCargoContainerSystemState.EnterState(); } }
+    public CargoContainerBaseState CurrentCargoContainerSystemState { get { return currentCargoContainerSystemState; } set {  currentCargoContainerSystemState = value; 
+        currentCargoContainerSystemState.EnterState(); if (cargoContainerLockSystem.CargoContainerManager.CargoContainerQuestObjectInterface) 
+        { cargoContainerLockSystem.CargoContainerManager.CargoContainerQuestObjectInterface.LockTriggered(); } } }
     public CargoContainerSystemLockedState CargoContainerSystemLockedState { get { return cargoContainerSystemLockedState; } }
     public CargoContainerLockSystemUnlockedState CargoContainerSystemUnlockedState { get { return cargoContainerLockSystemUnlockedState; } }
     public CargoContainerLockSystem CargoContainerLockSystem { get { return cargoContainerLockSystem; } }
