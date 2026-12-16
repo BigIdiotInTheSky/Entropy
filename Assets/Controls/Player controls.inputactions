@@ -346,6 +346,35 @@
                     "isPartOfComposite": false
                 }
             ]
+        },
+        {
+            "name": "comms",
+            "id": "f647a8ef-d7fc-4dba-a9aa-730f48abc227",
+            "actions": [
+                {
+                    "name": "acknowledge",
+                    "type": "Button",
+                    "id": "088a167d-c92b-4a4f-b3fa-b9909d706f00",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "402a059c-efc7-4355-93f7-e512b38dabf0",
+                    "path": "<Keyboard>/enter",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "acknowledge",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
         }
     ],
     "controlSchemes": []

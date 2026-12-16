@@ -9,15 +9,20 @@ public class TempQuest : ScriptableObject
     [SerializeField] private List<TempQuestSubobjective> questSubobjectives;
     private int subObjectivesCompleted;
     private TempQuestSystem tempQuestSystem;
+    private bool complete;
     // dialouge triggers on called function
 
     public string QuestName { get { return questName; } }
+    public string QuestObjective { get { return questObjective; } }
     public List<TempQuestSubobjective> QuestSubobjectives { get { return questSubobjectives; } }
+    public int SubObjectivesCompleted { get { return subObjectivesCompleted; } }
     public TempQuestSystem TempQuestSystem { get { return tempQuestSystem; } set { tempQuestSystem = value; } }
+    public bool Complete { get { return complete; } }
 
     // called on quest activation
     public void StartQuest()
     {
+        complete = false;
         subObjectivesCompleted = 0;
         if (questSubobjectives.Count != 0) 
         { 
@@ -45,7 +50,7 @@ public class TempQuest : ScriptableObject
     // called on completion of all sub objectives
     public void CompleteQuest()
     {
-        tempQuestSystem.DeactivateQuest();
+        complete = true;
         Debug.Log("quest complete!");
     }
 }

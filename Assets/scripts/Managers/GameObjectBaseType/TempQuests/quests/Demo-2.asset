@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2561746304e5d2d5a8f50fd446ee9f70, type: 3}
   m_Name: Demo-2
   m_EditorClassIdentifier: Assembly-CSharp::TempQuestSubobjective
-  subobjective: 
+  subobjective: Find a way inside the wreck and collect the recovery container

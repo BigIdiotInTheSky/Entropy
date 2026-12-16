@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class CargoContainerQuestObjectInterface : MonoBehaviour
@@ -14,7 +15,7 @@ public class CargoContainerQuestObjectInterface : MonoBehaviour
     public TempQuestSubobjective TempQuestSubobjective { get { return  tempQuestSubobjective; } }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         delivered = false;
         cargoContainerManager = GetComponent<CargoContainerManager>();
@@ -26,6 +27,11 @@ public class CargoContainerQuestObjectInterface : MonoBehaviour
     // called when the container is locked to a grid
     public void LockTriggered()
     {
+        FragmentTrigger fragmentTrigger = GetComponent<FragmentTrigger>();
+        if(cargoContainerManager.CargoContainerLockSystem.CargoSystemBaseType.tag == "ship" && fragmentTrigger)
+        {
+            fragmentTrigger.TriggerFragment();
+        } 
         if (cargoContainerManager.CargoContainerLockSystem.CargoSystemBaseType.GameObjectBaseType.TempQuestObjectDestination)
         {
             Debug.Log(cargoContainerManager.CargoContainerLockSystem.CargoSystemBaseType.GameObjectBaseType.TempQuestObjectDestination);

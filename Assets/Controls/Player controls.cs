@@ -432,6 +432,35 @@ public partial class @Playercontrols: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 }
             ]
+        },
+        {
+            ""name"": ""comms"",
+            ""id"": ""f647a8ef-d7fc-4dba-a9aa-730f48abc227"",
+            ""actions"": [
+                {
+                    ""name"": ""acknowledge"",
+                    ""type"": ""Button"",
+                    ""id"": ""088a167d-c92b-4a4f-b3fa-b9909d706f00"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""402a059c-efc7-4355-93f7-e512b38dabf0"",
+                    ""path"": ""<Keyboard>/enter"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""acknowledge"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
         }
     ],
     ""controlSchemes"": []
@@ -451,6 +480,9 @@ public partial class @Playercontrols: IInputActionCollection2, IDisposable
         m_cargo = asset.FindActionMap("cargo", throwIfNotFound: true);
         m_cargo_transfercargo = m_cargo.FindAction("transfer cargo", throwIfNotFound: true);
         m_cargo_releasecargo = m_cargo.FindAction("release cargo", throwIfNotFound: true);
+        // comms
+        m_comms = asset.FindActionMap("comms", throwIfNotFound: true);
+        m_comms_acknowledge = m_comms.FindAction("acknowledge", throwIfNotFound: true);
     }
 
     ~@Playercontrols()
@@ -458,6 +490,7 @@ public partial class @Playercontrols: IInputActionCollection2, IDisposable
         UnityEngine.Debug.Assert(!m_flight.enabled, "This will cause a leak and performance issues, Playercontrols.flight.Disable() has not been called.");
         UnityEngine.Debug.Assert(!m_utility.enabled, "This will cause a leak and performance issues, Playercontrols.utility.Disable() has not been called.");
         UnityEngine.Debug.Assert(!m_cargo.enabled, "This will cause a leak and performance issues, Playercontrols.cargo.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_comms.enabled, "This will cause a leak and performance issues, Playercontrols.comms.Disable() has not been called.");
     }
 
     /// <summary>
@@ -883,6 +916,102 @@ public partial class @Playercontrols: IInputActionCollection2, IDisposable
     /// Provides a new <see cref="CargoActions" /> instance referencing this action map.
     /// </summary>
     public CargoActions @cargo => new CargoActions(this);
+
+    // comms
+    private readonly InputActionMap m_comms;
+    private List<ICommsActions> m_CommsActionsCallbackInterfaces = new List<ICommsActions>();
+    private readonly InputAction m_comms_acknowledge;
+    /// <summary>
+    /// Provides access to input actions defined in input action map "comms".
+    /// </summary>
+    public struct CommsActions
+    {
+        private @Playercontrols m_Wrapper;
+
+        /// <summary>
+        /// Construct a new instance of the input action map wrapper class.
+        /// </summary>
+        public CommsActions(@Playercontrols wrapper) { m_Wrapper = wrapper; }
+        /// <summary>
+        /// Provides access to the underlying input action "comms/acknowledge".
+        /// </summary>
+        public InputAction @acknowledge => m_Wrapper.m_comms_acknowledge;
+        /// <summary>
+        /// Provides access to the underlying input action map instance.
+        /// </summary>
+        public InputActionMap Get() { return m_Wrapper.m_comms; }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
+        public void Enable() { Get().Enable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
+        public void Disable() { Get().Disable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
+        public bool enabled => Get().enabled;
+        /// <summary>
+        /// Implicitly converts an <see ref="CommsActions" /> to an <see ref="InputActionMap" /> instance.
+        /// </summary>
+        public static implicit operator InputActionMap(CommsActions set) { return set.Get(); }
+        /// <summary>
+        /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <param name="instance">Callback instance.</param>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
+        /// </remarks>
+        /// <seealso cref="CommsActions" />
+        public void AddCallbacks(ICommsActions instance)
+        {
+            if (instance == null || m_Wrapper.m_CommsActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_CommsActionsCallbackInterfaces.Add(instance);
+            @acknowledge.started += instance.OnAcknowledge;
+            @acknowledge.performed += instance.OnAcknowledge;
+            @acknowledge.canceled += instance.OnAcknowledge;
+        }
+
+        /// <summary>
+        /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <remarks>
+        /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
+        /// </remarks>
+        /// <seealso cref="CommsActions" />
+        private void UnregisterCallbacks(ICommsActions instance)
+        {
+            @acknowledge.started -= instance.OnAcknowledge;
+            @acknowledge.performed -= instance.OnAcknowledge;
+            @acknowledge.canceled -= instance.OnAcknowledge;
+        }
+
+        /// <summary>
+        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="CommsActions.UnregisterCallbacks(ICommsActions)" />.
+        /// </summary>
+        /// <seealso cref="CommsActions.UnregisterCallbacks(ICommsActions)" />
+        public void RemoveCallbacks(ICommsActions instance)
+        {
+            if (m_Wrapper.m_CommsActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        /// <summary>
+        /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
+        /// </summary>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
+        /// </remarks>
+        /// <seealso cref="CommsActions.AddCallbacks(ICommsActions)" />
+        /// <seealso cref="CommsActions.RemoveCallbacks(ICommsActions)" />
+        /// <seealso cref="CommsActions.UnregisterCallbacks(ICommsActions)" />
+        public void SetCallbacks(ICommsActions instance)
+        {
+            foreach (var item in m_Wrapper.m_CommsActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_CommsActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    /// <summary>
+    /// Provides a new <see cref="CommsActions" /> instance referencing this action map.
+    /// </summary>
+    public CommsActions @comms => new CommsActions(this);
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "flight" which allows adding and removing callbacks.
     /// </summary>
@@ -969,5 +1098,20 @@ public partial class @Playercontrols: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnReleasecargo(InputAction.CallbackContext context);
+    }
+    /// <summary>
+    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "comms" which allows adding and removing callbacks.
+    /// </summary>
+    /// <seealso cref="CommsActions.AddCallbacks(ICommsActions)" />
+    /// <seealso cref="CommsActions.RemoveCallbacks(ICommsActions)" />
+    public interface ICommsActions
+    {
+        /// <summary>
+        /// Method invoked when associated input action "acknowledge" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnAcknowledge(InputAction.CallbackContext context);
     }
 }

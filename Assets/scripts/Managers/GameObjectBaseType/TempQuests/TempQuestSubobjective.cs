@@ -11,7 +11,9 @@ public class TempQuestSubobjective : ScriptableObject
     private TempQuest tempQuest;
     // list of sub objective objects, add thenselves to list on start only works for containers now but will be abstracted
     private List<CargoContainerQuestObjectInterface> cargoContainerQuestObjectInterfaces;
+    public string Subobjective { get { return subobjective; } }
     public List<CargoContainerQuestObjectInterface> CargoContainerQuestObjectInterfaces { get { return cargoContainerQuestObjectInterfaces; } set { cargoContainerQuestObjectInterfaces = value; } }
+    public int TasksComplete { get { return tasksComplete; } }
     public TempQuest TempQuest { get { return tempQuest; } set { tempQuest = value; } }
     void OnEnable()
     {
@@ -20,6 +22,7 @@ public class TempQuestSubobjective : ScriptableObject
     public void BeginSubObjective()
     {
         tasksComplete = 0;
+        // tempQuest.TempQuestSystem.TempQuestUI.UpdateQuestUI();
     }
     public void UpdateSubObjective()
     {
@@ -29,9 +32,11 @@ public class TempQuestSubobjective : ScriptableObject
         {
             CompleteSubObjective();
         }
+        // tempQuest.TempQuestSystem.TempQuestUI.UpdateQuestUI();
     }
     public void CompleteSubObjective()
     {
         tempQuest.UpdateQuest();
+        // tempQuest.TempQuestSystem.TempQuestUI.UpdateQuestUI();
     }
 }

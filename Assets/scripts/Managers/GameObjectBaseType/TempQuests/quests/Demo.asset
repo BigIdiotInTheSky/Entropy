@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5830fe484e981d8f398d4a9819c84df4, type: 3}
   m_Name: Demo
   m_EditorClassIdentifier: Assembly-CSharp::TempQuest
-  questName: Test
-  questObjective: 
+  questName: Hiraeth
+  questObjective: Secure and investigate the wreck
   questSubobjectives:
   - {fileID: 11400000, guid: e47cb92df99b175de900461c785dd278, type: 2}
   - {fileID: 11400000, guid: 9449d68957b93c8a29dea2453d198f62, type: 2}

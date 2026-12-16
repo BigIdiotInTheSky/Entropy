@@ -11,6 +11,7 @@ public class PlayerShipControlType : ShipControlBaseType
     [SerializeField] private InputActionReference toggleVTOL;
     [SerializeField] private InputActionReference toggleGear;
     [SerializeField] private InputActionReference toggleGearLock;
+    [SerializeField] private InputActionReference acknowledge;
     
     //cargo actions should be abstracted to playervehiclecontroltype
     [SerializeField] private InputActionReference releaseCargo;
@@ -26,6 +27,7 @@ public class PlayerShipControlType : ShipControlBaseType
         toggleGearLock.action.Enable();
         releaseCargo.action.Enable();
         transferCargo.action.Enable();
+        acknowledge.action.Enable();
     }
     void OnDisable()
     {
@@ -37,6 +39,7 @@ public class PlayerShipControlType : ShipControlBaseType
         toggleGearLock.action.Disable();
         releaseCargo.action.Disable();
         transferCargo.action.Disable();
+        acknowledge.action.Disable();
     }
     void Start()
     {
@@ -46,6 +49,7 @@ public class PlayerShipControlType : ShipControlBaseType
         toggleGearLock.action.performed += ToggleGearLockPerformed;
         releaseCargo.action.performed += ReleaseCargoPerformed;
         transferCargo.action.performed += TransferCargoPerformed;
+        acknowledge.action.performed += AcknowledgePerformed;
 
         shipControlSystem = GetComponent<ShipControlSystem>();
     }
@@ -86,5 +90,10 @@ public class PlayerShipControlType : ShipControlBaseType
             shipControlSystem.ShipManager.VehicleCargoTransferSystem.TransferCargo();
         }
         else { Debug.Log("transfer system required to transfer cargo"); }
+    }
+    void AcknowledgePerformed(InputAction.CallbackContext context)
+    {
+        FragmentUI fragmentUI = GetComponentInChildren<FragmentUI>();
+        fragmentUI.CloseFragment();
     }
 }

@@ -4,18 +4,22 @@ using UnityEngine;
 public class TempQuestUI : MonoBehaviour
 {
     private TMP_Text text;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private TempQuest tempQuest;
+    
+    public TempQuest TempQuest { get { return tempQuest; } set { tempQuest = value; } }
     void Start()
     {
         text = GetComponent<TMP_Text>();
-        text.text = "";
     }
-    public void Activate(TempQuest tempQuest)
+    void Update()
     {
-        
-    }
-    public void UpdateQuestUI()
-    {
-
+        string s;
+        if (!tempQuest.TempQuestSystem.ActiveQuest.Complete)
+        {
+            TempQuestSubobjective tempQuestSubobjective = tempQuest.QuestSubobjectives[tempQuest.SubObjectivesCompleted];
+            s = "TRACKED: "+tempQuest.QuestName+"\n\nOBJECTIVE: "+tempQuest.QuestObjective+"\n\n"+tempQuestSubobjective.Subobjective+"\n\n"+tempQuestSubobjective.TasksComplete+" / "+tempQuestSubobjective.CargoContainerQuestObjectInterfaces.Count;
+        }
+        else { s = "OBJECTIVE COMPLETE";}
+        text.text = s;
     }
 }
